@@ -1,14 +1,16 @@
 {
   "name": "crew",
-  "owner": { "name": "Ahmed (AhmedTmorgan)" },
+  "owner": {
+    "name": "AhmedTmorgan"
+  },
   "metadata": {
-    "description": "crew: a multi-model engineering team plugin for Claude Code, with a per-project problem journal."
+    "description": "crew: Claude Code and Codex working as a team."
   },
   "plugins": [
     {
       "name": "crew",
       "source": "./",
-      "description": "Multi-model engineering team: one grilling conversation → spec → tickets → an autonomous multi-session run (Codex + Opus in parallel worktrees, cross-model review per ticket) → PR/CI → owner-approved deploy, with a per-project problem journal."
+      "description": "Claude Code and Codex (your ChatGPT account) working as a team: one model builds, the other checks. /crew:duo for one task, /crew:feature for a whole feature split into reviewed tickets. Works with a free ChatGPT account."
     }
   ]
 }

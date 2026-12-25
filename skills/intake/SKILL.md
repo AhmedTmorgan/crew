@@ -80,7 +80,7 @@ earlier answers.>
 - The user answers by number: `5a, 6a, 7 keep, 8 all as you said`. "زي ما قلت" or "all as you
   said" means accept your recommendations for the rest of the round. If a recommendation argued
   against the question's wording, confirm which way the answer goes before recording it.
-- Ask in the user's language (Egyptian Arabic if they write it). Keep code terms and identifiers in
+- Ask in the user's language and dialect. Keep code terms and identifiers in
   English.
 - **If the user writes an RTL language, read
   [`${CLAUDE_PLUGIN_ROOT}/references/rtl-output.md`](../../references/rtl-output.md) before the

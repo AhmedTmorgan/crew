@@ -15,8 +15,7 @@ Do each step, and show the user the resulting config before writing it.
 ## 1. Tools
 
 ```bash
-node --version; git --version; gh auth status; codex --version
-node "${CLAUDE_PLUGIN_ROOT}/scripts/codex-run.mjs" --probe
+node "${CLAUDE_PLUGIN_ROOT}/scripts/doctor.mjs"
 ```
 
 **Code intelligence is a token lever, so check it here.** Crew's implementers are told to find code
@@ -60,7 +59,7 @@ best evidence of which gates the project actually trusts.
   scripts, production DB CLIs). `guard.denyPatterns`: substrings that must never run.
   `guard.externalWritePatterns`: substrings of commands that write to third-party services (a
   provider's API scripts, `scripts/probes/*-create*`, an SDK CLI) — the guard prompts on them, so
-  a "live proof" never creates something at Meta, Stripe, or Shopify without the owner.
+  a "live proof" never creates something at a payment or messaging provider without the owner.
 - **The guard matches command text; it is a second lock, not a permission system.** Offer real
   branch protection on the forge, and enable it only after the user says yes:
   ```bash
@@ -84,11 +83,11 @@ it, plus `commands` and `baseBranch`. Show the result to the user, adjust, then 
 `.crew/config.json`.
 
 Role defaults:
-- orchestrator: Fable 5.1, effort medium
-- backend: Codex `gpt-5.6-sol`, effort high
-- frontend and integration: Opus 5
-- review: Codex `gpt-6-astra`, effort high
-- migrations: Opus 5
+- orchestrator: this session. The strongest Claude model you have, effort medium
+- backend: Codex, the strongest builder model your plan has, effort high
+- frontend and integration: Opus
+- review: Codex, the strongest reviewer model your plan has, effort high
+- migrations: Opus
 
 Change a role only if the user asks. For example, to run the backend on Claude only:
 `"backend": {"implementer": "agent", "agent": "crew:backend-builder"}`.

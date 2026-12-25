@@ -3,8 +3,8 @@ name: run
 description: >-
   Execute an approved crew ticket set autonomously, for as long as it takes — hours, a whole day,
   across compaction and new sessions. It works frontier-first and in parallel worktrees: backend
-  goes to Codex Sol and frontend to Opus 5. Every ticket gets a spec-and-quality review (Codex
-  Astra) and a bounded fix loop, then merges into the feature branch and gets its journal entries.
+  goes to Codex and frontend to Opus. Every ticket gets a spec-and-quality review (Codex,
+  separately,) and a bounded fix loop, then merges into the feature branch and gets its journal entries.
   The run ends with a whole-branch review, migrations on dev, and a PR, then stops at the approval
   gate. Use after crew:tickets gets the go, or when the user says "continue the run" / "كمّل".
 ---
@@ -271,7 +271,7 @@ When it holds:
 1. **Final review:**
    1. `node "$T" run phase final-review`.
    2. Build the package from the base commit to HEAD on the integration tree.
-   3. Dispatch the final-review brief with `--role finalReview` (Astra at effort xhigh). Point it at
+   3. Dispatch the final-review brief with `--role finalReview` (at effort xhigh). Point it at
       the ledger's deferred minors and parked lines.
    4. Send **one** fix wave: one implementer with the complete findings list, not one per finding.
    5. Run one scoped re-review.
@@ -303,12 +303,12 @@ When it holds:
 ## Models and cost
 
 Measured on the first real run (7 tickets, 5 finished, 326M tokens): **implementers were 69% of the
-bill, the orchestrator 28%, and every review together 4%.** One implementer alone burned 85M in 308
+bill, the orchestrator 28%, and every review together 3%.** One implementer alone burned 85M in 308
 turns. So the dial that matters is the implementer's model and how long it runs — not the reviews.
 
 **Turn the effort dial, not the model dial.** The levers in order, cheapest quality cost first:
 
-1. **Codex when it has quota** — backend tickets on Sol spend none of the Claude budget at all.
+1. **Codex when it has quota** — backend tickets on Codex spend none of the Claude budget at all.
 2. **Fewer turns** — `crew:context-economy`: LSP symbols instead of whole files, the run's shared
    notes instead of re-exploring, small tickets instead of 300-turn sessions. This cuts cost without
    touching quality.
@@ -324,8 +324,8 @@ turns. So the dial that matters is the implementer's model and how long it runs 
   and the reviewer's from `models.reviewerBySize`. Pass both explicitly on every dispatch; never
   leave a subagent on the session default.
 - **The reviewer is never weaker than the implementer.** Independence comes from a different model
-  *family* — Codex `gpt-6-astra` reviewing Claude's work — not from an older Claude. A previous
-  generation of the same family (Opus 4.8 against Opus 5) is a downgrade at identical price, not a
+  *family* — Codex reviewing Claude's work — not from an older Claude. A previous
+  generation of the same family is a downgrade at identical price, not a
   second opinion. When Codex is unavailable, review at the implementer's tier or one above it:
   a Sonnet implementation may be reviewed by Sonnet or above; an Opus implementation is reviewed by
   Opus or above, never below.

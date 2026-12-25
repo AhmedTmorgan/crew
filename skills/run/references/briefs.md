@@ -17,7 +17,7 @@ An implementer sees only its brief, so everything it needs must be in there or r
 - **Name the model and effort** you dispatched with (from `models.implementerBySize`), and tell the
   agent to follow `crew:context-economy`: LSP symbols and ranged reads instead of whole files.
 
-## Implementer: backend (Codex Sol, or crew:backend-builder)
+## Implementer: backend (Codex, or crew:backend-builder)
 
 ```xml
 <role>You are implementing crew ticket T<NN>: <title>. You do NOT commit, push, merge, apply migrations, or deploy, and you do NOT spawn sub-agents or reviewers — the controller reviews your work after you report.</role>
@@ -76,7 +76,7 @@ Gates: <typecheck> ; <lint> ; <test>
 Report as usual to <abs TASK/runs/NN/merge-report.md>.
 ```
 
-## Task review (Codex Astra read-only, or crew:reviewer)
+## Task review (Codex read-only, or crew:reviewer)
 
 ```
 You are reviewing ONE crew ticket's implementation: first spec compliance, then quality. This is a task-scoped gate, not the merge review.
@@ -119,7 +119,7 @@ Verdict every finding ADDRESSED or NOT ADDRESSED with file:line evidence ("attem
 End with one ```json block: crew.review.v1 with "scope":"re-review", "addressed":[{"id":"R2","result":"addressed|not-addressed","evidence":"file:line"}], new breakage as "findings", and "verdict".
 ```
 
-## Final whole-branch review (role finalReview: Astra xhigh, or crew:reviewer)
+## Final whole-branch review (role finalReview: Codex xhigh, or crew:reviewer)
 
 ```
 You are the final reviewer for crew task <slug> before it becomes a pull request. READ-ONLY. No sub-agents.

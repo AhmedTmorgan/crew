@@ -20,13 +20,14 @@
     "externalWritePatterns": []
   },
   "roles": {
-    "orchestrator": { "implementer": "main", "model": "claude-fable-5-1", "effort": "medium" },
-    "backend": { "implementer": "codex", "model": "gpt-5.6-sol", "effort": "high", "fallback": "crew:backend-builder" },
+    "orchestrator": { "implementer": "main", "model": "claude-fable-5-2", "effort": "medium" },
+    "backend": { "implementer": "codex", "model": ["gpt-6.1-sol", "gpt-5.6-sol"], "effort": "high", "fallback": "crew:backend-builder" },
+    "duo": { "implementer": "codex", "model": ["gpt-6.1-sol", "gpt-5.6-sol", "gpt-6-luna", "auto"], "effort": "high" },
     "frontend": { "implementer": "agent", "agent": "crew:frontend-builder" },
     "integrator": { "implementer": "agent", "agent": "crew:frontend-builder" },
-    "review": { "implementer": "codex", "model": "gpt-6-astra", "effort": "high", "fallback": "crew:reviewer" },
-    "finalReview": { "implementer": "codex", "model": "gpt-6-astra", "effort": "xhigh", "fallback": "crew:reviewer" },
-    "escalation": { "implementer": "codex", "model": "gpt-6-astra", "effort": "xhigh", "fallback": "crew:backend-builder" },
+    "review": { "implementer": "codex", "model": ["gpt-6-astra", "gpt-6.1-sol"], "effort": "high", "fallback": "crew:reviewer" },
+    "finalReview": { "implementer": "codex", "model": ["gpt-6-astra", "gpt-6.1-sol"], "effort": "xhigh", "fallback": "crew:reviewer" },
+    "escalation": { "implementer": "codex", "model": ["gpt-6-astra", "gpt-6.1-sol"], "effort": "xhigh", "fallback": "crew:backend-builder" },
     "migrations": { "implementer": "agent", "agent": "crew:migration-runner" }
   },
   "limits": {
@@ -35,8 +36,9 @@
     "ciFixRounds": 3,
     "maxAgentTurns": 120
   },
+  "//codexModels": "A Codex role's model may be a list: the first one your ChatGPT plan accepts is used. The strong roles (backend, review, finalReview, escalation) list only strong models and then hand over to their Claude fallback, because a light model reviewing strong work is not a review. duo may go down to a light model, since Claude reviews everything it writes. \"auto\" means whatever your account's catalog lists.",
   "//models": "Implementer model and effort per ticket Size. Implementers were 69% of the first run's token bill, so this is the main dial — but the dial is EFFORT, not a weaker model. Lower effort on the strongest model beats a cheaper model at high effort, and it keeps one cache namespace. Downgrading the implementer is a false economy on a codebase with real conventions: one extra fix round costs another implementer session plus a review, which is more than the tokens a smaller model saved, and it buys worse code. Set a Size to sonnet only for genuinely mechanical work (the same small edit across files), and only if you have watched it hold up in your codebase.",
-  "//reviewRule": "THE REVIEWER IS NEVER WEAKER THAN THE IMPLEMENTER. A previous-generation model of the same family is not independence, it is a downgrade — Opus 4.8 and Opus 5 cost the same $5/$25 per Mtok, so reviewing Opus 5's work with 4.8 buys nothing and loses capability. Independence comes from a DIFFERENT family (Codex gpt-6-astra by default); when that is unavailable, review with the implementer's tier or one above it.",
+  "//reviewRule": "THE REVIEWER IS NEVER WEAKER THAN THE IMPLEMENTER. A previous-generation model of the same family is not independence, it is a downgrade — reviewing the current Opus with an older one costs the same and loses capability. Independence comes from a DIFFERENT family (Codex gpt-6-astra by default); when that is unavailable, review with the implementer's tier or one above it.",
   "models": {
     "implementerBySize": {
       "S": { "model": "opus", "effort": "medium" },
@@ -52,6 +54,7 @@
   "keepGoing": {
     "maxNoProgress": 3,
     "maxContinuations": 300,
-    "staleMinutes": 45
+    "staleMinutes": 45,
+    "maxHours": 8
   }
 }
