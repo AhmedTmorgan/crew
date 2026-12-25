@@ -57,7 +57,7 @@ entry as JSON in a temp file (quoting stays safe on every shell) and add it:
   "fix": "Reject when the header is missing or wrong, in every environment.",
   "commit": "a1b2c3d",
   "remaining": "Old bots registered without a secret must be re-registered.",
-  "by": "crew:feature / review (gpt-6-astra)"
+  "by": "crew:feature / review (codex)"
 }
 ```
 

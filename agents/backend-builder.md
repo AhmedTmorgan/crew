@@ -1,11 +1,11 @@
 ---
 name: backend-builder
 description: >-
-  Opus 5 backend implementer for crew runs. crew:run uses it when the Codex backend role is
+  Opus backend implementer for crew runs. crew:run uses it when the Codex backend role is
   unavailable (usage limit, outdated CLI, auth, or missing model), when a project maps the backend
   role to Claude, or as the fresh implementer that escalates a stuck fix loop. Implements server
   code, APIs, and migration files in its assigned worktree from a crew brief. Not for ad-hoc use.
-model: claude-opus-5
+model: opus
 effort: high
 maxTurns: 150
 color: green

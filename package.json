@@ -1,0 +1,7 @@
+{
+  "name": "crew",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test tests/codex-env.test.mjs tests/codex-run.test.mjs tests/guard.test.mjs tests/plugin.test.mjs tests/tickets.test.mjs" }
+}

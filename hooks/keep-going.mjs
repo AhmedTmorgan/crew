@@ -12,8 +12,9 @@
 // It is NOT allowed to stop when an in-flight ticket has a report the ledger never picked up, or
 // when a worker has shown no activity for keepGoing.staleMinutes — that is how an interrupted
 // session used to idle for an hour with finished work waiting.
-// After keepGoing.maxNoProgress continuations without any change, or maxContinuations in total, the
-// run pauses itself with a reason, so it can never spin forever.
+// After keepGoing.maxNoProgress continuations without any change, maxContinuations in total, or
+// maxHours since the owner last started or resumed it, the run pauses itself with a reason: it can
+// never spin forever, and never spend through a night nobody agreed to.
 import fs from 'node:fs';
 import path from 'node:path';
 import { readStdin } from './lib.mjs';
@@ -105,8 +106,13 @@ run.continuations = (run.continuations || 0) + 1;
 
 const maxNoProgress = cfg.keepGoing?.maxNoProgress ?? 3;
 const maxContinuations = cfg.keepGoing?.maxContinuations ?? 300;
-if (run.noProgress >= maxNoProgress || run.continuations > maxContinuations) {
-  const reason = run.noProgress >= maxNoProgress
+const maxHours = cfg.keepGoing?.maxHours ?? 8;
+const hours = run.clockFrom ? (now - Date.parse(run.clockFrom)) / 3_600_000 : 0;
+const overTime = maxHours > 0 && hours >= maxHours;
+if (overTime || run.noProgress >= maxNoProgress || run.continuations > maxContinuations) {
+  const reason = overTime
+    ? `${Math.floor(hours)} hours since you last started or resumed it (keepGoing.maxHours is ${maxHours}; 0 turns this off)`
+    : run.noProgress >= maxNoProgress
     ? `no progress in ${run.noProgress} continuations (tickets, ledger and phase unchanged)`
     : `reached ${maxContinuations} continuations`;
   writeRun(root, slug, { ...run, status: 'paused', reason });

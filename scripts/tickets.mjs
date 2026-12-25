@@ -344,13 +344,13 @@ function cmdRun(root, slug, opts) {
   switch (action) {
     case 'start':
       if (!loadTickets(root, slug).length) fail('no tickets to run. Write them with crew:tickets first');
-      save({ slug, status: 'running', phase: 'tickets', session, startedAt: new Date().toISOString(),
+      save({ slug, status: 'running', phase: 'tickets', session, startedAt: new Date().toISOString(), clockFrom: new Date().toISOString(),
         continuations: 0, noProgress: 0, fingerprint: null, waiting: null, reason: null },
       `run started (session ${session || 'unknown'})`);
       writeAtomic(activeFile(root), `${slug}\n`);
       break;
     case 'resume':
-      save({ status: 'running', session, noProgress: 0, waiting: null, reason: null }, `run resumed (session ${session || 'unknown'})`);
+      save({ status: 'running', session, clockFrom: new Date().toISOString(), noProgress: 0, waiting: null, reason: null }, `run resumed (session ${session || 'unknown'})`);
       writeAtomic(activeFile(root), `${slug}\n`);
       break;
     case 'wait':

@@ -1,11 +1,11 @@
 ---
 name: frontend-builder
 description: >-
-  Opus 5 frontend and integration engineer for crew runs. "build" mode implements a ticket's UI in
+  Opus frontend and integration engineer for crew runs. "build" mode implements a ticket's UI in
   its assigned worktree against the agreed contract. "integrate" mode merges a ticket branch into
   the feature branch and resolves conflicts. "fix" mode applies review or CI findings. Dispatched by
   crew:run with a written brief; not for ad-hoc use.
-model: claude-opus-5
+model: opus
 effort: high
 maxTurns: 150
 color: blue

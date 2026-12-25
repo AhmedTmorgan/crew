@@ -37,8 +37,8 @@ Adapted from Matt Pocock's `to-tickets` (MIT).
 
 - **Blocked by:** only the tickets that genuinely gate this one. Fewer edges means more parallelism.
 - **Layers:** these decide who builds the ticket.
-  - `backend` or `db` → the backend role (Codex `gpt-5.6-sol` by default).
-  - `frontend` → the frontend role (Opus 5).
+  - `backend` or `db` → the backend role (Codex by default).
+  - `frontend` → the frontend role (Opus).
   - Both → the backend part first, then the frontend part, on the same ticket branch.
 - **Touches:** the directories, modules, and tables the slice will change. Two tickets that could
   run at the same time must not share a Touches entry. If they have to, add a blocking edge between
